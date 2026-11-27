@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="네트워크·보안 인프라 분야를 목표로 하는 자기소개 웹사이트">
+  <title>About Me | SKT ALEPH</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: #0b1220;
+      color: #f1f5f9;
+      font-family: Arial, "Malgun Gothic", sans-serif;
+      line-height: 1.8;
+      overflow-wrap: break-word;
+    }
+
+    a { color: #67e8f9; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #facc15;
+      outline-offset: 4px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -80px;
+      background: #fff;
+      color: #111;
+      padding: 10px;
+      z-index: 10;
+    }
+
+    .skip:focus { top: 12px; }
+
+    header {
+      border-bottom: 1px solid #334155;
+      background: #111c30;
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo { font-weight: bold; color: #67e8f9; }
+
+    nav { display: flex; flex-wrap: wrap; gap: 20px; }
+
+    nav a { text-decoration: none; font-weight: bold; }
+
+    main {
+      max-width: 1080px;
+      padding: 24px;
+      margin: auto;
+    }
+
+    .hero { padding: 65px 0; }
+
+    .eyebrow { color: #67e8f9; font-weight: bold; }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.4;
+      margin: 18px 0;
+    }
+
+    h2 { font-size: 1.65rem; margin-bottom: 20px; }
+
+    h3 { font-size: 1.2rem; }
+
+    .muted { color: #cbd5e1; }
+
+    .btn, button {
+      display: inline-block;
+      border: 1px solid #67e8f9;
+      border-radius: 9px;
+      background: #164e63;
+      color: #fff;
+      font: inherit;
+      font-weight: bold;
+      padding: 11px 18px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover, button:hover { background: #155e75; }
+
+    section { padding: 35px 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 14px;
+      padding: 24px;
+      min-width: 0;
+    }
+
+    .card h3 { margin-top: 0; }
+
+    .number {
+      color: #67e8f9;
+      font-weight: bold;
+    }
+
+    .details {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #64748b;
+    }
+
+    .details[hidden] { display: none; }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 12px;
+      margin: 4px;
+      border: 1px solid #64748b;
+      border-radius: 20px;
+    }
+
+    footer {
+      text-align: center;
+      border-top: 1px solid #334155;
+      padding: 25px;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 35px 0; }
+      main { padding: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">본문으로 바로가기</a>
+
+  <header>
+    <div class="nav">
+      <span class="logo">MY PORTFOLIO</span>
+
+      <nav aria-label="주 메뉴">
+        <a href="#about">소개</a>
+        <a href="#strengths">강점</a>
+        <a href="#experience">경험</a>
+        <a href="#principles">공개 원칙</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="main-title">
+      <p class="eyebrow">NETWORK · SECURITY · CLOUD</p>
+
+      <h1 id="main-title">
+        문제의 원인을 이해하고,<br>
+        직접 구축하며 성장합니다.
+      </h1>
+
+      <p class="muted">
+        네트워크·보안 인프라 엔지니어를 목표로
+        학습하고 있습니다.<br>
+        기술을 직접 적용하고 문제를 해결하는 과정을
+        중요하게 생각합니다.
+      </p>
+
+      <a class="btn" href="#strengths">나의 강점 알아보기</a>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">01. About Me</h2>
+
+      <div class="card">
+        <p>
+          Linux, 네트워크, 서버 보안, AWS 등의 기술을
+          학습하고 직접 인프라를 구축하는 경험을 쌓았습니다.
+        </p>
+
+        <p>
+          현재 SKT ALEPH 교육과정에서 AI를 활용한
+          네트워크·보안 운영 자동화 기술을 배우고 있습니다.
+        </p>
+
+        <p>
+          단순히 명령어를 외우기보다 동작 원리를 이해하고,
+          문제가 발생했을 때 원인을 찾아 해결하는
+          엔지니어로 성장하고자 합니다.
+        </p>
+
+        <span class="tag">Linux</span>
+        <span class="tag">Network</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Security</span>
+      </div>
+    </section>
+
+    <section id="strengths" aria-labelledby="strengths-title">
+      <h2 id="strengths-title">02. My Strengths</h2>
+
+      <p class="muted">
+        각 강점의 버튼을 누르면 실제 경험에 기반한
+        상황·행동·결과를 확인할 수 있습니다.
+      </p>
+
+      <div class="grid">
+
+        <article class="card">
+          <span class="number">STRENGTH 01</span>
+          <h3>문제 원인 분석</h3>
+
+          <p>
+            오류가 발생하면 단순히 해결 방법만 찾기보다
+            원인을 먼저 이해하려고 노력합니다.
+          </p>
+
+          <button type="button" class="toggle"
+                  aria-expanded="false"
+                  aria-controls="detail1">
+            상황·행동·결과 보기
+          </button>
+
+          <div id="detail1" class="details" hidden>
+            <p><strong>상황:</strong>
+              AWS 웹 서버의 네트워크 경로를 구성해야 했습니다.
+            </p>
+            <p><strong>행동:</strong>
+              라우팅, 보안 그룹, ENI 및 트래픽 전달 설정을
+              확인하며 네트워크 흐름을 구성했습니다.
+            </p>
+            <p><strong>결과:</strong>
+              구성한 경로를 통해 웹 서버의 HTTP 응답을
+              확인했습니다.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="number">STRENGTH 02</span>
+          <h3>직접 구축하는 태도</h3>
+
+          <p>
+            개념을 학습한 뒤 실제 환경에서 적용하고
+            동작을 확인하는 과정을 중요하게 생각합니다.
+          </p>
+
+          <button type="button" class="toggle"
+                  aria-expanded="false"
+                  aria-controls="detail2">
+            상황·행동·결과 보기
+          </button>
+
+          <div id="detail2" class="details" hidden>
+            <p><strong>상황:</strong>
+              웹 서비스의 보안 상태를 점검하고 강화하는
+              팀 프로젝트를 진행했습니다.
+            </p>
+            <p><strong>행동:</strong>
+              Docker 기반 웹 서비스 구축과
+              보안 점검·강화 과정에 참여했습니다.
+            </p>
+            <p><strong>결과:</strong>
+              점검과 강화 전후를 비교하는 과정에서
+              보안 설정의 중요성을 배웠습니다.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="number">STRENGTH 03</span>
+          <h3>지속적인 개선</h3>
+
+          <p>
+            실습 과정에서 발생한 오류를 학습 기회로 삼고,
+            같은 문제를 반복하지 않도록 정리합니다.
+          </p>
+
+          <button type="button" class="toggle"
+                  aria-expanded="false"
+                  aria-controls="detail3">
+            상황·행동·결과 보기
+          </button>
+
+          <div id="detail3" class="details" hidden>
+            <p><strong>상황:</strong>
+              Docker 웹서버 실행 과정에서 명령어
+              옵션 오류가 발생했습니다.
+            </p>
+            <p><strong>행동:</strong>
+              포트 매핑과 컨테이너 이름 지정 옵션을
+              구분하고 실행 명령어를 수정했습니다.
+            </p>
+            <p><strong>결과:</strong>
+              컨테이너가 정상 실행되는 것을 확인하고
+              명령어의 역할을 이해했습니다.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">03. Experience</h2>
+
+      <div class="grid">
+        <article class="card">
+          <h3>AWS 인프라 구축</h3>
+          <p>
+            VPC, 서브넷, 라우팅 테이블, 보안 그룹,
+            EC2, ENI 등을 구성하며 네트워크
+            인프라 구축 경험을 쌓았습니다.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Docker 보안 강화 프로젝트</h3>
+          <p>
+            Docker 기반 웹 서비스의 보안 점검과
+            설정 강화 과정을 경험하고,
+            변경 전후를 비교하는 방법을 학습했습니다.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>SKT ALEPH</h3>
+          <p>
+            Linux, Docker, Python과 AI를 활용한
+            네트워크·보안 자동화 기술을
+            학습하고 있습니다.
+          </p>
+        </article>
+      </div>
+
+      <p>
+        웹사이트 제작 과정은
+        <a href="https://github.com/rladnjsals5-gif/aleph-t01-intro">
+          공개 GitHub 저장소
+        </a>에서 확인할 수 있습니다.
+      </p>
+    </section>
+
+    <section id="principles" aria-labelledby="principles-title">
+      <h2 id="principles-title">04. 공개 원칙</h2>
+
+      <div class="grid">
+        <div class="card">
+          <h3>공개하는 정보</h3>
+          <p>1. 기술 학습 분야와 관심 직무</p>
+          <p>2. 프로젝트 경험 및 수행 내용</p>
+          <p>3. 강점과 학습 과정</p>
+        </div>
+
+        <div class="card">
+          <h3>공개하지 않는 정보</h3>
+          <p>1. 개인 연락처와 상세 주소</p>
+          <p>2. 비밀번호 및 인증 토큰</p>
+          <p>3. 서버 접속 정보와 비밀 키</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>SKT ALEPH · T01 자기소개 웹사이트</p>
+    <p>직접 배우고, 이해하고, 개선하겠습니다.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".toggle").forEach(function(button) {
+      button.addEventListener("click", function() {
+        const panel = document.getElementById(
+          button.getAttribute("aria-controls")
+        );
+
+        const isOpen = button.getAttribute("aria-expanded") === "true";
+
+        button.setAttribute("aria-expanded", String(!isOpen));
+        panel.hidden = isOpen;
+
+        button.textContent = isOpen
+          ? "상황·행동·결과 보기"
+          : "근거 접기";
+      });
+    });
+  </script>
+</body>
+</html>
