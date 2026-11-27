@@ -1,32 +1,42 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="네트워크·보안 인프라 분야를 목표로 하는 자기소개 웹사이트">
-  <title>About Me | SKT ALEPH</title>
+  <meta name="description" content="네트워크·보안 인프라 엔지니어를 목표로 하는 자기소개 이력서형 웹사이트">
+  <title>Resume | SKT ALEPH</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
-      background: #0b1220;
-      color: #f1f5f9;
+      background: #2b2e34;
+      color: #222;
       font-family: Arial, "Malgun Gothic", sans-serif;
-      line-height: 1.8;
+      line-height: 1.7;
       overflow-wrap: break-word;
     }
 
-    a { color: #67e8f9; }
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
 
     a:focus-visible,
     button:focus-visible {
-      outline: 3px solid #facc15;
-      outline-offset: 4px;
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
     }
 
     .skip {
@@ -35,448 +45,596 @@
       top: -80px;
       background: #fff;
       color: #111;
-      padding: 10px;
-      z-index: 10;
+      padding: 10px 12px;
+      z-index: 100;
+      border: 1px solid #222;
     }
 
-    .skip:focus { top: 12px; }
-
-    header {
-      border-bottom: 1px solid #334155;
-      background: #111c30;
+    .skip:focus {
+      top: 12px;
     }
 
-    .nav {
-      max-width: 1080px;
-      margin: auto;
-      padding: 18px 24px;
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #f5f5f5;
+      border-bottom: 1px solid #d1d5db;
+    }
+
+    .top-nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .logo { font-weight: bold; color: #67e8f9; }
-
-    nav { display: flex; flex-wrap: wrap; gap: 20px; }
-
-    nav a { text-decoration: none; font-weight: bold; }
-
-    main {
-      max-width: 1080px;
-      padding: 24px;
-      margin: auto;
-    }
-
-    .hero { padding: 65px 0; }
-
-    .eyebrow { color: #67e8f9; font-weight: bold; }
-
-    h1 {
-      font-size: clamp(2rem, 4vw, 3.3rem);
-      line-height: 1.4;
-      margin: 18px 0;
-    }
-
-    h2 { font-size: 1.65rem; margin-bottom: 20px; }
-
-    h3 { font-size: 1.2rem; }
-
-    .muted { color: #cbd5e1; }
-
-    .btn, button {
-      display: inline-block;
-      border: 1px solid #67e8f9;
-      border-radius: 9px;
-      background: #164e63;
-      color: #fff;
-      font: inherit;
-      font-weight: bold;
-      padding: 11px 18px;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .btn:hover, button:hover { background: #155e75; }
-
-    section { padding: 35px 0; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
-    .card {
-      background: #1e293b;
-      border: 1px solid #475569;
-      border-radius: 14px;
-      padding: 24px;
+    .top-nav a {
+      font-weight: bold;
+      color: #111827;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .resume-paper {
+      background: #f8f8f8;
+      border: 1px solid #cfcfcf;
+      padding: 28px 30px 36px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+
+    .resume-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      letter-spacing: 1px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 2px solid #333;
+      margin: 10px 0 18px;
+    }
+
+    .top-summary {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .name {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .role {
+      font-size: 1rem;
+      color: #555;
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+
+    .intro-box p {
+      margin: 0 0 10px;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .info-table th,
+    .info-table td {
+      text-align: left;
+      padding: 8px 4px;
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    .info-table th {
+      width: 110px;
+      color: #333;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-top: 26px;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px 0;
+      border-top: 1px solid #999;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .section-body {
       min-width: 0;
     }
 
-    .card h3 { margin-top: 0; }
+    .entry {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e4e4e4;
+    }
 
-    .number {
-      color: #67e8f9;
-      font-weight: bold;
+    .entry:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .entry-top {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .entry-sub {
+      color: #666;
+      margin: 2px 0 0;
+      font-size: 0.95rem;
+    }
+
+    .entry-date {
+      text-align: right;
+      color: #555;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .entry p {
+      margin: 8px 0 0;
+    }
+
+    .mini-list p {
+      margin: 0 0 10px;
+    }
+
+    .strength-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .strength-brief {
+      border: 1px solid #bbb;
+      background: #fff;
+      padding: 12px;
+    }
+
+    .strength-brief h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .strength-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .strength-card {
+      border: 1px solid #bdbdbd;
+      background: #fff;
+      padding: 14px;
+    }
+
+    .strength-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .strength-card p {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+    }
+
+    button.toggle {
+      border: 1px solid #333;
+      background: #222;
+      color: #fff;
+      padding: 10px 12px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.toggle:hover {
+      background: #444;
     }
 
     .details {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid #64748b;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #d1d5db;
     }
 
-    .details[hidden] { display: none; }
-
-    .tag {
-      display: inline-block;
-      padding: 5px 12px;
-      margin: 4px;
-      border: 1px solid #64748b;
-      border-radius: 20px;
+    .details[hidden] {
+      display: none;
     }
 
-    footer {
+    .details p {
+      margin: 0 0 8px;
+    }
+
+    .skills {
+      display: grid;
+      gap: 12px;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .skill-name {
+      font-weight: 700;
+    }
+
+    .skill-bar {
+      height: 10px;
+      background: #ddd;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: #333;
+    }
+
+    .policy-box {
+      background: #fff;
+      border: 1px solid #bbb;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .policy-box h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .policy-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .policy-box li {
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      margin-top: 28px;
       text-align: center;
-      border-top: 1px solid #334155;
-      padding: 25px;
-      color: #cbd5e1;
+      color: #555;
+      font-size: 0.95rem;
     }
 
-    @media (max-width: 760px) {
-      .grid { grid-template-columns: 1fr; }
-      .hero { padding: 35px 0; }
-      main { padding: 18px; }
+    @media (max-width: 900px) {
+      .top-summary,
+      .entry-top,
+      .section-header,
+      .skill-row {
+        grid-template-columns: 1fr;
+      }
+
+      .entry-date {
+        text-align: left;
+      }
+
+      .strength-summary,
+      .strength-detail-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }/* 첫 화면 공간 조정 */
-.hero {
-  padding: 18px 0 22px;
-}
-
-.hero h1 {
-  font-size: clamp(1.8rem, 3vw, 2.55rem);
-  line-height: 1.35;
-  margin: 8px 0;
-}
-
-.hero .muted {
-  margin: 8px 0 12px;
-}
-
-/* 첫 화면 강점 및 근거 */
-.first-evidence {
-  margin-top: 16px;
-}
-
-.first-evidence h2 {
-  font-size: 1.1rem;
-  margin: 0 0 8px;
-}
-
-.evidence-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.evidence-card {
-  background: #1e293b;
-  border: 1px solid #475569;
-  border-radius: 10px;
-  padding: 10px 12px;
-  min-width: 0;
-}
-
-.evidence-card h3 {
-  font-size: 1rem;
-  margin: 0 0 4px;
-}
-
-.evidence-card p {
-  font-size: 0.87rem;
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* 작은 화면에서는 세로 배치 */
-@media (max-width: 760px) {
-  .evidence-grid {
-    grid-template-columns: 1fr;
-  }
-}
+      html {
+        scroll-behavior: auto;
+      }
+    }
   </style>
 </head>
-
 <body>
   <a class="skip" href="#main">본문으로 바로가기</a>
 
-  <header>
-    <div class="nav">
-      <span class="logo">MY PORTFOLIO</span>
-
-      <nav aria-label="주 메뉴">
-        <a href="#about">소개</a>
-        <a href="#strengths">강점</a>
-        <a href="#experience">경험</a>
-        <a href="#principles">공개 원칙</a>
-      </nav>
-    </div>
+  <header class="top-nav">
+    <nav class="top-nav-inner" aria-label="주 메뉴">
+      <a href="#profile">소개</a>
+      <a href="#strengths">강점</a>
+      <a href="#experience">경험</a>
+      <a href="#principles">공개 원칙</a>
+    </nav>
   </header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="main-title">
-      <p class="eyebrow">NETWORK · SECURITY · CLOUD</p>
+  <main id="main" class="page">
+    <div class="resume-paper">
+      <h1 class="resume-title">RESUME</h1>
+      <hr class="divider">
 
-      <h1 id="main-title">
-        문제의 원인을 이해하고,<br>
-        직접 구축하며 성장합니다.
-      </h1>
-
-      <p class="muted">
-        네트워크·보안 인프라 엔지니어를 목표로
-        학습하고 있습니다.<br>
-        기술을 직접 적용하고 문제를 해결하는 과정을
-        중요하게 생각합니다.
-      </p>
-
-      <a class="btn" href="#strengths">나의 강점 알아보기</a>
-      <div class="first-evidence" aria-labelledby="evidence-title">
-  <h2 id="evidence-title">강점과 활동 근거</h2>
-
-  <div class="evidence-grid">
-    <article class="evidence-card">
-      <h3>문제 원인 분석</h3>
-      <p>AWS 라우팅과 보안 설정을 확인하고
-         웹서버 HTTP 응답을 확인하였습니다.</p>
-    </article>
-
-    <article class="evidence-card">
-      <h3>직접 구축하는 태도</h3>
-      <p>Docker 기반 웹서비스 구축 및
-         보안 점검·강화에 참여하였습니다.</p>
-    </article>
-
-    <article class="evidence-card">
-      <h3>지속적인 개선</h3>
-      <p>Docker 실행 오류의 원인을 확인하고
-         명령어를 수정하여 해결하였습니다.</p>
-    </article>
-  </div>
-</div>
-    </section>
-
-    <section id="about" aria-labelledby="about-title">
-      <h2 id="about-title">01. About Me</h2>
-
-      <div class="card">
-        <p>
-          Linux, 네트워크, 서버 보안, AWS 등의 기술을
-          학습하고 직접 인프라를 구축하는 경험을 쌓았습니다.
-        </p>
-
-        <p>
-          현재 SKT ALEPH 교육과정에서 AI를 활용한
-          네트워크·보안 운영 자동화 기술을 배우고 있습니다.
-        </p>
-
-        <p>
-          단순히 명령어를 외우기보다 동작 원리를 이해하고,
-          문제가 발생했을 때 원인을 찾아 해결하는
-          엔지니어로 성장하고자 합니다.
-        </p>
-
-        <span class="tag">Linux</span>
-        <span class="tag">Network</span>
-        <span class="tag">AWS</span>
-        <span class="tag">Docker</span>
-        <span class="tag">Security</span>
-      </div>
-    </section>
-
-    <section id="strengths" aria-labelledby="strengths-title">
-      <h2 id="strengths-title">02. My Strengths</h2>
-
-      <p class="muted">
-        각 강점의 버튼을 누르면 실제 경험에 기반한
-        상황·행동·결과를 확인할 수 있습니다.
-      </p>
-
-      <div class="grid">
-
-        <article class="card">
-          <span class="number">STRENGTH 01</span>
-          <h3>문제 원인 분석</h3>
-
+      <section id="profile" class="top-summary" aria-labelledby="profile-title">
+        <div class="intro-box">
+          <h2 id="profile-title" class="name">김원민</h2>
+          <p class="role">네트워크·보안 인프라 엔지니어를 목표로 학습 중</p>
           <p>
-            오류가 발생하면 단순히 해결 방법만 찾기보다
-            원인을 먼저 이해하려고 노력합니다.
+            문제의 원인을 이해하고 직접 구축하며 성장하는 것을 중요하게 생각합니다.
           </p>
-
-          <button type="button" class="toggle"
-                  aria-expanded="false"
-                  aria-controls="detail1">
-            상황·행동·결과 보기
-          </button>
-
-          <div id="detail1" class="details" hidden>
-            <p><strong>상황:</strong>
-              AWS 웹 서버의 네트워크 경로를 구성해야 했습니다.
-            </p>
-            <p><strong>행동:</strong>
-              라우팅, 보안 그룹, ENI 및 트래픽 전달 설정을
-              확인하며 네트워크 흐름을 구성했습니다.
-            </p>
-            <p><strong>결과:</strong>
-              구성한 경로를 통해 웹 서버의 HTTP 응답을
-              확인했습니다.
-            </p>
-          </div>
-        </article>
-
-        <article class="card">
-          <span class="number">STRENGTH 02</span>
-          <h3>직접 구축하는 태도</h3>
-
           <p>
-            개념을 학습한 뒤 실제 환경에서 적용하고
-            동작을 확인하는 과정을 중요하게 생각합니다.
+            Linux, 네트워크, AWS, Docker를 학습하며 인프라 구성과 보안 실습 경험을 쌓고 있습니다.
           </p>
-
-          <button type="button" class="toggle"
-                  aria-expanded="false"
-                  aria-controls="detail2">
-            상황·행동·결과 보기
-          </button>
-
-          <div id="detail2" class="details" hidden>
-            <p><strong>상황:</strong>
-              웹 서비스의 보안 상태를 점검하고 강화하는
-              팀 프로젝트를 진행했습니다.
-            </p>
-            <p><strong>행동:</strong>
-              Docker 기반 웹 서비스 구축과
-              보안 점검·강화 과정에 참여했습니다.
-            </p>
-            <p><strong>결과:</strong>
-              점검과 강화 전후를 비교하는 과정에서
-              보안 설정의 중요성을 배웠습니다.
-            </p>
-          </div>
-        </article>
-
-        <article class="card">
-          <span class="number">STRENGTH 03</span>
-          <h3>지속적인 개선</h3>
-
           <p>
-            실습 과정에서 발생한 오류를 학습 기회로 삼고,
-            같은 문제를 반복하지 않도록 정리합니다.
+            현재 SKT ALEPH 교육과정에서 AI를 활용한 네트워크·보안 운영 자동화 기술을 배우고 있습니다.
           </p>
-
-          <button type="button" class="toggle"
-                  aria-expanded="false"
-                  aria-controls="detail3">
-            상황·행동·결과 보기
-          </button>
-
-          <div id="detail3" class="details" hidden>
-            <p><strong>상황:</strong>
-              Docker 웹서버 실행 과정에서 명령어
-              옵션 오류가 발생했습니다.
-            </p>
-            <p><strong>행동:</strong>
-              포트 매핑과 컨테이너 이름 지정 옵션을
-              구분하고 실행 명령어를 수정했습니다.
-            </p>
-            <p><strong>결과:</strong>
-              컨테이너가 정상 실행되는 것을 확인하고
-              명령어의 역할을 이해했습니다.
-            </p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">03. Experience</h2>
-
-      <div class="grid">
-        <article class="card">
-          <h3>AWS 인프라 구축</h3>
-          <p>
-            VPC, 서브넷, 라우팅 테이블, 보안 그룹,
-            EC2, ENI 등을 구성하며 네트워크
-            인프라 구축 경험을 쌓았습니다.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Docker 보안 강화 프로젝트</h3>
-          <p>
-            Docker 기반 웹 서비스의 보안 점검과
-            설정 강화 과정을 경험하고,
-            변경 전후를 비교하는 방법을 학습했습니다.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>SKT ALEPH</h3>
-          <p>
-            Linux, Docker, Python과 AI를 활용한
-            네트워크·보안 자동화 기술을
-            학습하고 있습니다.
-          </p>
-        </article>
-      </div>
-
-      <p>
-        웹사이트 제작 과정은
-        <a href="https://github.com/rladnjsals5-gif/aleph-t01-intro">
-          공개 GitHub 저장소
-        </a>에서 확인할 수 있습니다.
-      </p>
-    </section>
-
-    <section id="principles" aria-labelledby="principles-title">
-      <h2 id="principles-title">04. 공개 원칙</h2>
-
-      <div class="grid">
-        <div class="card">
-          <h3>공개하는 정보</h3>
-          <p>1. 기술 학습 분야와 관심 직무</p>
-          <p>2. 프로젝트 경험 및 수행 내용</p>
-          <p>3. 강점과 학습 과정</p>
         </div>
 
-        <div class="card">
-          <h3>공개하지 않는 정보</h3>
-          <p>1. 개인 연락처와 상세 주소</p>
-          <p>2. 비밀번호 및 인증 토큰</p>
-          <p>3. 서버 접속 정보와 비밀 키</p>
+        <div>
+          <table class="info-table">
+            <tr>
+              <th>관심 분야</th>
+              <td>네트워크·보안 인프라<br>클라우드 인프라</td>
+            </tr>
+            <tr>
+              <th>학습 과정</th>
+              <td>SKT ALEPH</td>
+            </tr>
+            <tr>
+              <th>학습 기술</th>
+              <td>Linux, Network, AWS, Docker, Security</td>
+            </tr>
+            <tr>
+              <th>공개 링크</th>
+              <td>
+                <a href="https://github.com/rladnjsals5-gif/aleph-t01-intro">
+                  GitHub 저장소 바로가기
+                </a>
+              </td>
+            </tr>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section class="section" aria-labelledby="evidence-title">
+        <div class="section-header">
+          <h2 id="evidence-title" class="section-title">강점 요약</h2>
+          <div class="section-body">
+            <div class="strength-summary">
+              <article class="strength-brief">
+                <h3>문제 원인 분석</h3>
+                <p>AWS 라우팅과 보안 설정을 확인하고 웹서버 HTTP 응답을 확인하였습니다.</p>
+              </article>
+              <article class="strength-brief">
+                <h3>직접 구축하는 태도</h3>
+                <p>Docker 기반 웹서비스 구축 및 보안 점검·강화에 참여하였습니다.</p>
+              </article>
+              <article class="strength-brief">
+                <h3>지속적인 개선</h3>
+                <p>Docker 실행 오류의 원인을 확인하고 명령어를 수정하여 해결하였습니다.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="education-title">
+        <div class="section-header">
+          <h2 id="education-title" class="section-title">학습 이력</h2>
+          <div class="section-body">
+            <div class="entry">
+              <div class="entry-top">
+                <div>
+                  <p class="entry-title">SKT ALEPH 교육과정</p>
+                  <p class="entry-sub">AI를 활용한 네트워크·보안 운영 자동화 학습</p>
+                </div>
+                <div class="entry-date">진행 중</div>
+              </div>
+              <p>
+                Linux, Docker, Python, 네트워크·보안 자동화 개념을 학습하고 있습니다.
+              </p>
+            </div>
+
+            <div class="entry">
+              <div class="entry-top">
+                <div>
+                  <p class="entry-title">정부지원 보안 인프라 교육 수료</p>
+                  <p class="entry-sub">기초 인프라 및 보안 실습 경험</p>
+                </div>
+                <div class="entry-date">수료</div>
+              </div>
+              <p>
+                서버, 네트워크, AWS, 보안 점검 및 강화, 로그 분석의 기초를 학습하였습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section" aria-labelledby="experience-title">
+        <div class="section-header">
+          <h2 id="experience-title" class="section-title">프로젝트 경험</h2>
+          <div class="section-body">
+            <div class="entry">
+              <div class="entry-top">
+                <div>
+                  <p class="entry-title">AWS 인프라 구축 프로젝트</p>
+                  <p class="entry-sub">VPC, 서브넷, 라우팅, 보안 그룹, EC2, ENI 구성</p>
+                </div>
+                <div class="entry-date">팀 프로젝트</div>
+              </div>
+              <p>
+                네트워크 경로를 이해하고 직접 구성하며 HTTP 통신 흐름과 보안 설정을 확인하였습니다.
+              </p>
+            </div>
+
+            <div class="entry">
+              <div class="entry-top">
+                <div>
+                  <p class="entry-title">Docker 기반 웹 서비스 보안 강화</p>
+                  <p class="entry-sub">웹 서비스 구성, 보안 점검, 강화 전후 비교</p>
+                </div>
+                <div class="entry-date">팀 프로젝트</div>
+              </div>
+              <p>
+                Docker 기반 환경에서 웹 서비스를 구성하고 보안 점검 및 강화 과정을 경험하였습니다.
+              </p>
+            </div>
+
+            <div class="entry">
+              <div class="entry-top">
+                <div>
+                  <p class="entry-title">목표 자격증</p>
+                  <p class="entry-sub">정보보안기사 준비 중</p>
+                </div>
+                <div class="entry-date">학습 진행 중</div>
+              </div>
+              <p>
+                정보보안기사 합격을 목표로 시스템, 네트워크, 보안 이론을 꾸준히 학습하고 있습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="strengths" class="section" aria-labelledby="strengths-title">
+        <div class="section-header">
+          <h2 id="strengths-title" class="section-title">핵심 강점</h2>
+          <div class="section-body">
+            <div class="strength-detail-grid">
+              <article class="strength-card">
+                <h3>문제 원인 분석</h3>
+                <p>오류가 발생하면 해결 방법만 찾기보다 원인을 먼저 이해하려고 노력합니다.</p>
+                <button type="button" class="toggle" aria-expanded="false" aria-controls="detail1">
+                  상황·행동·결과 보기
+                </button>
+                <div id="detail1" class="details" hidden>
+                  <p><strong>상황:</strong> AWS 웹 서버의 네트워크 경로를 구성해야 했습니다.</p>
+                  <p><strong>행동:</strong> 라우팅, 보안 그룹, ENI, 트래픽 전달 설정을 확인하였습니다.</p>
+                  <p><strong>결과:</strong> 웹 서버의 HTTP 응답을 확인하였습니다.</p>
+                </div>
+              </article>
+
+              <article class="strength-card">
+                <h3>직접 구축하는 태도</h3>
+                <p>개념을 학습한 뒤 실제 환경에 적용하고 동작을 확인하는 과정을 중요하게 생각합니다.</p>
+                <button type="button" class="toggle" aria-expanded="false" aria-controls="detail2">
+                  상황·행동·결과 보기
+                </button>
+                <div id="detail2" class="details" hidden>
+                  <p><strong>상황:</strong> 웹 서비스의 보안 상태를 점검하고 강화하는 프로젝트를 진행하였습니다.</p>
+                  <p><strong>행동:</strong> Docker 기반 웹 서비스 구축과 보안 점검·강화 과정에 참여하였습니다.</p>
+                  <p><strong>결과:</strong> 변경 전후를 비교하며 보안 설정의 중요성을 배웠습니다.</p>
+                </div>
+              </article>
+
+              <article class="strength-card">
+                <h3>지속적인 개선</h3>
+                <p>실습 중 발생한 오류를 학습 기회로 삼고, 같은 문제를 반복하지 않도록 정리합니다.</p>
+                <button type="button" class="toggle" aria-expanded="false" aria-controls="detail3">
+                  상황·행동·결과 보기
+                </button>
+                <div id="detail3" class="details" hidden>
+                  <p><strong>상황:</strong> Docker 웹서버 실행 과정에서 명령어 옵션 오류가 발생했습니다.</p>
+                  <p><strong>행동:</strong> 포트 매핑과 컨테이너 이름 지정 옵션을 구분하여 명령어를 수정했습니다.</p>
+                  <p><strong>결과:</strong> 컨테이너를 정상 실행하고 명령어의 역할을 이해하였습니다.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="skills-title">
+        <div class="section-header">
+          <h2 id="skills-title" class="section-title">기술 스택</h2>
+          <div class="section-body">
+            <div class="skills">
+              <div class="skill-row">
+                <div class="skill-name">Linux</div>
+                <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-name">Network</div>
+                <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-name">AWS</div>
+                <div class="skill-bar"><div class="skill-fill" style="width: 70%;"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-name">Docker</div>
+                <div class="skill-bar"><div class="skill-fill" style="width: 65%;"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-name">Security</div>
+                <div class="skill-bar"><div class="skill-fill" style="width: 70%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="principles" class="section" aria-labelledby="principles-title">
+        <div class="section-header">
+          <h2 id="principles-title" class="section-title">공개 원칙</h2>
+          <div class="section-body">
+            <div class="policy-box">
+              <h3>공개하는 정보</h3>
+              <ul>
+                <li>관심 분야와 목표 직무</li>
+                <li>프로젝트 경험 및 학습 내용</li>
+                <li>강점과 문제 해결 방식</li>
+              </ul>
+            </div>
+
+            <div class="policy-box">
+              <h3>공개하지 않는 정보</h3>
+              <ul>
+                <li>개인 연락처와 상세 주소</li>
+                <li>비밀번호 및 인증 토큰</li>
+                <li>서버 접속 정보와 비밀 키</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        SKT ALEPH T01 · 자기소개 웹사이트 · 이력서 형식 정리
+      </p>
+    </div>
   </main>
-
-  <footer>
-    <p>SKT ALEPH · T01 자기소개 웹사이트</p>
-    <p>직접 배우고, 이해하고, 개선하겠습니다.</p>
-  </footer>
 
   <script>
     document.querySelectorAll(".toggle").forEach(function(button) {
       button.addEventListener("click", function() {
-        const panel = document.getElementById(
-          button.getAttribute("aria-controls")
-        );
-
+        const panel = document.getElementById(button.getAttribute("aria-controls"));
         const isOpen = button.getAttribute("aria-expanded") === "true";
 
         button.setAttribute("aria-expanded", String(!isOpen));
