@@ -3,333 +3,186 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="네트워크·보안 인프라 엔지니어를 목표로 하는 자기소개 이력서형 웹사이트">
-  <title>Resume | SKT ALEPH</title>
-  <style>
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: #2b2e34;
-      color: #222;
-      font-family: Arial, "Malgun Gothic", sans-serif;
-      line-height: 1.7;
-      overflow-wrap: break-word;
-    }
-    a { color: #1d4ed8; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid #f59e0b;
-      outline-offset: 3px;
-    }
-    .skip {
-      position: absolute;
-      left: 12px;
-      top: -80px;
-      background: #fff;
-      color: #111;
-      padding: 10px 12px;
-      z-index: 100;
-      border: 1px solid #222;
-    }
-    .skip:focus { top: 12px; }
-    .top-nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: #f5f5f5;
-      border-bottom: 1px solid #d1d5db;
-    }
-    .top-nav-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .top-nav a { font-weight: bold; color: #111827; }
-    .page { max-width: 1120px; margin: 28px auto; padding: 0 16px; }
-    .resume-paper {
-      background: #f8f8f8;
-      border: 1px solid #cfcfcf;
-      padding: 28px 30px 36px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-    }
-    .resume-title {
-      text-align: center;
-      font-size: 2rem;
-      font-weight: 700;
-      margin: 0 0 10px;
-      letter-spacing: 1px;
-    }
-    .divider { border: none; border-top: 2px solid #333; margin: 10px 0 18px; }
-    .top-summary {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-    .name { font-size: 2rem; font-weight: 700; margin: 0 0 10px; }
-    .role { font-size: 1rem; color: #555; margin: 0 0 12px; font-weight: 700; }
-    .intro-box p { margin: 0 0 10px; }
-    .info-table { width: 100%; border-collapse: collapse; }
-    .info-table th, .info-table td {
-      text-align: left;
-      padding: 8px 4px;
-      vertical-align: top;
-      font-size: 0.95rem;
-    }
-    .info-table th { width: 110px; color: #333; font-weight: 700; }
-    .section { margin-top: 26px; }
-    .section-header {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 14px;
-      align-items: start;
-      padding: 16px 0;
-      border-top: 1px solid #999;
-    }
-    .section-title { font-size: 1.05rem; font-weight: 700; color: #111; margin: 0; }
-    .section-body { min-width: 0; }
-    .entry { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #e4e4e4; }
-    .entry:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .entry-top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
-    .entry-title { font-weight: 700; margin: 0; }
-    .entry-sub { color: #666; margin: 2px 0 0; font-size: 0.95rem; }
-    .entry-date { text-align: right; color: #555; font-size: 0.95rem; white-space: nowrap; }
-    .entry p { margin: 8px 0 0; }
-    .strength-summary {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .strength-brief, .strength-card {
-      border: 1px solid #bbb;
-      background: #fff;
-      padding: 12px;
-      min-width: 0;
-    }
-    .strength-brief h3, .strength-card h3 { margin: 0 0 6px; font-size: 1rem; }
-    .strength-brief p, .strength-card p { margin: 0 0 10px; font-size: 0.95rem; }
-    .strength-detail-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    button.toggle {
-      border: 1px solid #333;
-      background: #222;
-      color: #fff;
-      padding: 10px 12px;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.toggle:hover { background: #444; }
-    .details { margin-top: 12px; padding-top: 10px; border-top: 1px solid #d1d5db; }
-    .details[hidden] { display: none; }
-    .details p { margin: 0 0 8px; }
-    .policy-box { background: #fff; border: 1px solid #bbb; padding: 14px; margin-bottom: 12px; }
-    .policy-box h3 { margin: 0 0 10px; font-size: 1rem; }
-    .policy-box ul { margin: 0; padding-left: 18px; }
-    .policy-box li { margin-bottom: 6px; }
-    .footer-note { margin-top: 28px; text-align: center; color: #555; font-size: 0.95rem; }
-    @media (max-width: 900px) {
-      .top-summary, .entry-top, .section-header { grid-template-columns: 1fr; }
-      .entry-date { text-align: left; }
-      .strength-summary, .strength-detail-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-      .page { padding: 0 8px; margin: 12px auto; }
-      .resume-paper { padding: 18px 14px 24px; }
-      .top-nav-inner { gap: 10px 15px; padding: 10px; }
-      .name { font-size: 1.65rem; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+  <meta name="description" content="김원민의 디지털 전시. 네트워크·보안 인프라를 배우고 구축하며 쌓아 온 경험을 소개합니다.">
+  <title>THE ART OF BECOMING — 나라는 작품 | 김원민</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 29 16 16 29 3 16Z' fill='%2334483f' stroke='%23ac9064' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 바로가기</a>
-  <header class="top-nav">
-    <nav class="top-nav-inner" aria-label="주 메뉴">
-      <a href="#profile">소개</a>
-      <a href="#strengths">강점</a>
-      <a href="#experience">경험</a>
-      <a href="#principles">공개 원칙</a>
-    </nav>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="#main" lang="en"><span class="mark" aria-hidden="true"></span> THE ART OF BECOMING</a>
+      <nav aria-label="주 메뉴">
+        <a href="#profile">소개</a>
+        <a href="#strengths">강점</a>
+        <a href="#experience">경험</a>
+        <a href="#principles">공개 원칙</a>
+      </nav>
+      <a class="masthead-source" href="https://github.com/rladnjsals5-gif/aleph-t01-intro">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
-  <main id="main" class="page">
-    <div class="resume-paper">
-      <h1 class="resume-title">RESUME</h1>
-      <hr class="divider">
-      <section id="profile" class="top-summary" aria-labelledby="profile-title">
-        <div class="intro-box">
-          <h2 id="profile-title" class="name">김원민</h2>
-          <p class="role">네트워크·보안 인프라 엔지니어를 목표로 학습 중</p>
-          <p>문제의 원인을 이해하고 직접 구축하며 성장하는 것을 중요하게 생각합니다.</p>
-          <p>Linux, 네트워크, AWS, Docker를 학습하며 인프라 구성과 보안 실습 경험을 쌓고 있습니다.</p>
-          <p>현재 SKT ALEPH 교육과정에서 AI를 활용한 네트워크·보안 운영 자동화 기술을 배우고 있습니다.</p>
+  <main id="main" tabindex="-1">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>01</span> <span lang="en">PROLOGUE</span></p>
+        <h1 id="hero-title"><span lang="en">The Art of<br>Becoming<span class="period">.</span></span><span class="korean-title">나라는 작품</span></h1>
+        <p class="subtitle" lang="en">A Work in Progress</p>
+        <p class="identity"><strong>김원민</strong><span>네트워크·보안 인프라 엔지니어 지망</span></p>
+        <p class="hero-message">문제를 이해하고 구조를 세우며,<br>기술로 조금씩 완성되어 가는 사람.</p>
+        <a class="tour" href="#profile">전시 관람하기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-piece">
+        <div class="frame"><img src="art/becoming.svg" width="900" height="760" alt="짙은 녹색 바탕에서 격자로 된 입체 구조와 연결선이 황금빛으로 교차하는 추상 작품"></div>
+        <figcaption><span>연결이 자라는 자리</span><span>디지털 추상 · SVG</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="profile" class="wrap chapter artist" aria-labelledby="artist-title">
+      <div>
+        <p class="eyebrow"><span>02</span> <span lang="en">ARTIST'S NOTE</span></p>
+        <h2 id="artist-title">나는 어떤<br>사람인가</h2>
+      </div>
+      <div class="artist-copy">
+        <p class="lead">문제의 원인을 이해하고 직접 구축하며 성장하는 것을 중요하게 생각합니다.</p>
+        <p>비전공으로 보안 인프라를 배우기 시작했습니다. Linux와 네트워크의 기초를 익히고 AWS와 Docker를 학습하며 인프라 구성과 보안 실습 경험을 쌓았습니다. 통신 흐름을 따라가며 어떤 설정이 결과에 영향을 주는지 이해하려고 합니다.</p>
+        <p>네트워크·보안 인프라 엔지니어를 목표로 공부하고 있습니다. 클라우드 인프라에도 관심이 있으며, 현재 SKT ALEPH에서 AI를 활용한 네트워크·보안 운영 자동화를 배우고 있습니다.</p>
+        <p class="signature">김원민</p>
+      </div>
+    </section>
+
+    <section id="strengths" class="strength-section" aria-labelledby="strengths-title">
+      <div class="wrap chapter">
+        <p class="eyebrow"><span>03</span> <span lang="en">THREE STUDIES</span></p>
+        <h2 id="strengths-title">작품의 본질</h2>
+        <div class="studies">
+          <article class="study">
+            <figure>
+              <img src="art/trace.svg" width="520" height="360" alt="중심을 둘러싸고 겹쳐지는 타원">
+              <figcaption>흔적 <span>· 겹쳐진 흔적을 따라 원인을 찾다</span></figcaption>
+            </figure>
+            <h3>문제 원인 분석</h3>
+            <p>설정 결과뿐 아니라 네트워크 통신 경로를 이해하려고 노력합니다.</p>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="detail1">상황·행동·결과 보기</button>
+            <div id="detail1" class="details" hidden>
+              <p><strong>상황:</strong> AWS 프로젝트에서 웹 서버의 네트워크 통신 경로를 구성해야 했습니다.</p>
+              <p><strong>행동:</strong> 담당 인프라의 라우팅, 보안 그룹, ENI와 트래픽 전달 설정을 구성하고 확인하였습니다.</p>
+              <p><strong>결과:</strong> 구성한 경로를 통해 웹 서버의 HTTP 응답을 확인하였습니다.</p>
+            </div>
+          </article>
+          <article class="study">
+            <figure>
+              <img src="art/assemblage.svg" width="520" height="360" alt="서로 맞물리며 포개지는 사각형">
+              <figcaption>조립 <span>· 서로 다른 역할이 모여 한 작업을 이루다</span></figcaption>
+            </figure>
+            <h3>프로젝트 수행 경험</h3>
+            <p>팀 프로젝트에서 맡은 PM 역할을 수행하며 협업 경험을 쌓았습니다.</p>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="detail2">상황·행동·결과 보기</button>
+            <div id="detail2" class="details" hidden>
+              <p><strong>상황:</strong> Docker 기반 웹 서비스 보안 강화 팀프로젝트를 진행하였습니다.</p>
+              <p><strong>행동:</strong> PM 역할을 맡아 프로젝트 진행 과정에 참여하였습니다.</p>
+              <p><strong>결과:</strong> 팀 차원에서 웹 서비스 보안 점검과 강화 전후 비교를 진행하였습니다.</p>
+            </div>
+          </article>
+          <article class="study">
+            <figure>
+              <img src="art/fold.svg" width="520" height="360" alt="서로 다른 높이를 오가며 교차하는 곡선">
+              <figcaption>결 <span>· 흐름을 따라 동작 원리를 살피다</span></figcaption>
+            </figure>
+            <h3>동작 원리 이해</h3>
+            <p>네트워크의 통신 원리와 Linux 명령어의 역할을 이해하려고 노력합니다.</p>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="detail3">상황·행동·결과 보기</button>
+            <div id="detail3" class="details" hidden>
+              <p><strong>상황:</strong> 네트워크와 Linux 기초를 학습하며 다양한 개념과 명령어를 접하였습니다.</p>
+              <p><strong>행동:</strong> IP 주소와 라우팅의 역할, Linux 명령어의 기능을 학습하고 실습을 통해 확인하였습니다.</p>
+              <p><strong>결과:</strong> 네트워크 통신 흐름과 Linux 명령어의 기본적인 역할을 이해하게 되었습니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap chapter materials" aria-labelledby="materials-title">
+      <div>
+        <p class="eyebrow"><span>04</span> <span lang="en">MATERIALS</span></p>
+        <h2 id="materials-title">작품의 재료</h2>
+        <div class="education">
+          <p><strong>정부지원 보안 인프라 교육</strong> <span>수료</span><br>서버, 네트워크, AWS, 보안 점검 및 강화, 로그 분석 기초를 배웠습니다.</p>
+          <p><strong>SKT ALEPH 교육과정</strong> <span>진행 중</span><br>Linux, Docker, Python과 네트워크·보안 자동화 개념을 학습하고 있습니다.</p>
+        </div>
+      </div>
+      <dl class="materials-list">
+        <div><dt lang="en">Linux</dt><dd>서버 환경과 주요 명령어의 역할을 실습합니다.</dd></div>
+        <div><dt lang="en">Network</dt><dd>IP 주소와 라우팅을 통해 통신 경로를 이해합니다.</dd></div>
+        <div><dt lang="en">AWS</dt><dd>팀 프로젝트에서 네트워크와 컴퓨팅 환경을 구성했습니다.</dd></div>
+        <div><dt lang="en">Docker</dt><dd>이미지와 컨테이너의 동작을 실습합니다.</dd></div>
+        <div><dt lang="en">Security</dt><dd>보안 점검과 강화, 로그 분석의 기초를 배웠습니다.</dd></div>
+        <div><dt lang="en">Python</dt><dd>운영 자동화에 필요한 기초 문법을 익히고 있습니다.</dd></div>
+      </dl>
+    </section>
+
+    <section id="experience" class="exhibition" aria-labelledby="experience-title">
+      <div class="wrap chapter">
+        <p class="eyebrow"><span>05</span> <span lang="en">EXHIBITION ROOM</span></p>
+        <h2 id="experience-title">전시실</h2>
+        <article class="exhibit">
+          <figure>
+            <img src="art/routes.svg" width="720" height="500" alt="여러 수직선이 꺾이며 하나의 방향으로 이어지는 추상 작품">
+            <figcaption><span>경로의 윤곽</span><span>프로젝트에서 영감을 얻은 추상 작품</span></figcaption>
+          </figure>
+          <div class="exhibit-copy">
+            <p class="eyebrow"><span>작품 01</span> · 팀 프로젝트</p>
+            <h3>AWS 인프라<br>구축 프로젝트</h3>
+            <p class="credit">담당 역할 · AWS 인프라 구축</p>
+            <p>VPC, 서브넷, EC2, ENI, 라우팅과 보안 그룹을 구성했습니다. 구성한 네트워크 경로를 통해 웹 서버의 HTTP 응답을 확인했습니다.</p>
+          </div>
+        </article>
+        <article class="exhibit exhibit-reversed">
+          <figure>
+            <img src="art/layers.svg" width="720" height="500" alt="비스듬한 사각 평면들이 겹치고 점선이 그 사이를 가로지르는 추상 작품">
+            <figcaption><span>겹 사이</span><span>프로젝트에서 영감을 얻은 추상 작품</span></figcaption>
+          </figure>
+          <div class="exhibit-copy">
+            <p class="eyebrow"><span>작품 02</span> · 팀 프로젝트</p>
+            <h3>Docker 기반 웹 서비스<br>보안 강화</h3>
+            <p class="credit">담당 역할 · PM</p>
+            <p>PM으로 프로젝트 진행 과정에 참여했습니다. 팀은 Docker 기반 웹 서비스의 보안을 점검하고, 강화 전후를 비교했습니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap chapter epilogue" aria-labelledby="epilogue-title">
+      <p class="eyebrow"><span>06</span> <span lang="en">EPILOGUE</span></p>
+      <h2 id="epilogue-title">미완성의 가능성</h2>
+      <p class="lead">아직 완성되지 않았기에,<br>앞으로의 가능성이 있습니다.</p>
+      <p>네트워크·보안 인프라 엔지니어를 목표로 AI를 활용한 인프라 운영 자동화를 배우고 있습니다. 정보보안기사 준비를 통해 시스템, 네트워크, 보안 이론을 꾸준히 학습하고 있습니다.</p>
+      <a class="tour" href="https://github.com/rladnjsals5-gif/aleph-t01-intro">GitHub 저장소 <span aria-hidden="true">↗</span></a>
+      <div id="principles" class="principles" aria-labelledby="principles-title" role="region">
+        <h3 id="principles-title">공개 원칙</h3>
+        <div>
+          <h4>공개하는 정보</h4>
+          <ul>
+            <li>관심 분야와 목표 직무</li>
+            <li>프로젝트 경험 및 학습 내용</li>
+            <li>강점과 문제 해결 방식</li>
+          </ul>
         </div>
         <div>
-          <table class="info-table">
-            <tr><th scope="row">관심 분야</th><td>네트워크·보안 인프라<br>클라우드 인프라</td></tr>
-            <tr><th scope="row">학습 과정</th><td>SKT ALEPH</td></tr>
-            <tr><th scope="row">공개 링크</th><td><a href="https://github.com/rladnjsals5-gif/aleph-t01-intro">GitHub 저장소 바로가기</a></td></tr>
-          </table>
+          <h4>공개하지 않는 정보</h4>
+          <ul>
+            <li>개인 연락처와 상세 주소</li>
+            <li>비밀번호 및 인증 토큰</li>
+            <li>서버 접속 정보와 비밀 키</li>
+          </ul>
         </div>
-      </section>
-
-      <section class="section" aria-labelledby="evidence-title">
-        <div class="section-header">
-          <h2 id="evidence-title" class="section-title">강점 요약</h2>
-          <div class="section-body">
-            <div class="strength-summary">
-              <article class="strength-brief">
-                <h3>문제 원인 분석</h3>
-                <p>AWS 인프라 구축을 담당하며 라우팅, 보안 그룹, ENI 및 트래픽 전달 경로를 구성하고 웹 서버의 HTTP 응답을 확인하였습니다.</p>
-              </article>
-              <article class="strength-brief">
-                <h3>프로젝트 수행 경험</h3>
-                <p>Docker 기반 웹 서비스 보안 강화 팀프로젝트에서 PM 역할을 맡아 프로젝트에 참여하였습니다.</p>
-              </article>
-              <article class="strength-brief">
-                <h3>동작 원리 이해</h3>
-                <p>네트워크의 통신 원리와 Linux 주요 명령어의 역할을 단순히 암기하기보다 이해하는 데 중점을 두고 학습하였습니다.</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="education-title">
-        <div class="section-header">
-          <h2 id="education-title" class="section-title">학습 이력</h2>
-          <div class="section-body">
-            <div class="entry">
-              <div class="entry-top">
-                <div><p class="entry-title">SKT ALEPH 교육과정</p><p class="entry-sub">AI를 활용한 네트워크·보안 운영 자동화 학습</p></div>
-                <div class="entry-date">진행 중</div>
-              </div>
-              <p>Linux, Docker, Python, 네트워크·보안 자동화 개념을 학습하고 있습니다.</p>
-            </div>
-            <div class="entry">
-              <div class="entry-top">
-                <div><p class="entry-title">정부지원 보안 인프라 교육 수료</p><p class="entry-sub">기초 인프라 및 보안 실습 경험</p></div>
-                <div class="entry-date">수료</div>
-              </div>
-              <p>서버, 네트워크, AWS, 보안 점검 및 강화, 로그 분석의 기초를 학습하였습니다.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" class="section" aria-labelledby="experience-title">
-        <div class="section-header">
-          <h2 id="experience-title" class="section-title">프로젝트 경험</h2>
-          <div class="section-body">
-            <div class="entry">
-              <div class="entry-top">
-                <div><p class="entry-title">AWS 인프라 구축 프로젝트</p><p class="entry-sub">VPC, 서브넷, 라우팅, 보안 그룹, EC2, ENI 구성</p></div>
-                <div class="entry-date">팀 프로젝트</div>
-              </div>
-              <p>AWS 인프라 구축을 담당하여 네트워크 경로를 구성하고 웹 서버의 HTTP 응답을 확인하였습니다.</p>
-            </div>
-            <div class="entry">
-              <div class="entry-top">
-                <div><p class="entry-title">Docker 기반 웹 서비스 보안 강화</p><p class="entry-sub">웹 서비스 구성, 보안 점검, 강화 전후 비교</p></div>
-                <div class="entry-date">팀 프로젝트</div>
-              </div>
-              <p>PM 역할로 프로젝트에 참여하였으며, 팀 차원에서 Docker 기반 웹 서비스의 보안 점검과 강화 전후 비교를 진행하였습니다.</p>
-            </div>
-            <div class="entry">
-              <div class="entry-top">
-                <div><p class="entry-title">목표 자격증</p><p class="entry-sub">정보보안기사 준비 중</p></div>
-                <div class="entry-date">학습 진행 중</div>
-              </div>
-              <p>정보보안기사 합격을 목표로 시스템, 네트워크, 보안 이론을 꾸준히 학습하고 있습니다.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="strengths" class="section" aria-labelledby="strengths-title">
-        <div class="section-header">
-          <h2 id="strengths-title" class="section-title">핵심 강점</h2>
-          <div class="section-body">
-            <div class="strength-detail-grid">
-              <article class="strength-card">
-                <h3>문제 원인 분석</h3>
-                <p>설정 결과뿐 아니라 네트워크 통신 경로를 이해하려고 노력합니다.</p>
-                <button type="button" class="toggle" aria-expanded="false" aria-controls="detail1">상황·행동·결과 보기</button>
-                <div id="detail1" class="details" hidden>
-                  <p><strong>상황:</strong> AWS 프로젝트에서 웹 서버의 네트워크 통신 경로를 구성해야 했습니다.</p>
-                  <p><strong>행동:</strong> 담당 인프라의 라우팅, 보안 그룹, ENI와 트래픽 전달 설정을 구성하고 확인하였습니다.</p>
-                  <p><strong>결과:</strong> 구성한 경로를 통해 웹 서버의 HTTP 응답을 확인하였습니다.</p>
-                </div>
-              </article>
-              <article class="strength-card">
-                <h3>프로젝트 수행 경험</h3>
-                <p>팀 프로젝트에서 맡은 PM 역할을 수행하며 협업 경험을 쌓았습니다.</p>
-                <button type="button" class="toggle" aria-expanded="false" aria-controls="detail2">상황·행동·결과 보기</button>
-                <div id="detail2" class="details" hidden>
-                  <p><strong>상황:</strong> Docker 기반 웹 서비스 보안 강화 팀프로젝트를 진행하였습니다.</p>
-                  <p><strong>행동:</strong> PM 역할을 맡아 프로젝트 진행 과정에 참여하였습니다.</p>
-                  <p><strong>결과:</strong> 팀 차원에서 웹 서비스 보안 점검과 강화 전후 비교를 진행하였습니다.</p>
-                </div>
-              </article>
-              <article class="strength-card">
-                <h3>동작 원리 이해</h3>
-                <p>네트워크의 통신 원리와 Linux 명령어의 역할을 이해하려고 노력합니다.</p>
-                <button type="button" class="toggle" aria-expanded="false" aria-controls="detail3">상황·행동·결과 보기</button>
-                <div id="detail3" class="details" hidden>
-                  <p><strong>상황:</strong> 네트워크와 Linux 기초를 학습하며 다양한 개념과 명령어를 접하였습니다.</p>
-                  <p><strong>행동:</strong> IP 주소와 라우팅의 역할, Linux 명령어의 기능을 학습하고 실습을 통해 확인하였습니다.</p>
-                  <p><strong>결과:</strong> 네트워크 통신 흐름과 Linux 명령어의 기본적인 역할을 이해하게 되었습니다.</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="principles" class="section" aria-labelledby="principles-title">
-        <div class="section-header">
-          <h2 id="principles-title" class="section-title">공개 원칙</h2>
-          <div class="section-body">
-            <div class="policy-box">
-              <h3>공개하는 정보</h3>
-              <ul>
-                <li>관심 분야와 목표 직무</li>
-                <li>프로젝트 경험 및 학습 내용</li>
-                <li>강점과 문제 해결 방식</li>
-              </ul>
-            </div>
-            <div class="policy-box">
-              <h3>공개하지 않는 정보</h3>
-              <ul>
-                <li>개인 연락처와 상세 주소</li>
-                <li>비밀번호 및 인증 토큰</li>
-                <li>서버 접속 정보와 비밀 키</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-      <p class="footer-note">SKT ALEPH T01 · 자기소개 웹사이트 · 이력서 형식 정리</p>
-    </div>
+      </div>
+    </section>
   </main>
-  <script>
-    document.querySelectorAll(".toggle").forEach(function(button) {
-      button.addEventListener("click", function() {
-        const panel = document.getElementById(button.getAttribute("aria-controls"));
-        const isOpen = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", String(!isOpen));
-        panel.hidden = isOpen;
-        button.textContent = isOpen ? "상황·행동·결과 보기" : "근거 접기";
-      });
-    });
-  </script>
+  <footer class="wrap footer">
+    <span>김원민 · SKT ALEPH T01</span>
+    <a href="#main">전시 처음으로 ↑</a>
+  </footer>
 </body>
 </html>
