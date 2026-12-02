@@ -154,3 +154,12 @@ p, h2, h3, dd { word-break: keep-all; overflow-wrap: break-word; }
   .masthead nav { width: 100%; gap: .5rem; font-size: .8rem; }
   .artist { grid-template-columns: 1fr; }
 }
+
+.artist-intro { max-width: 24em; margin-top: 1.4rem; color: var(--muted); }
+.graduation-photos { display: grid; grid-template-columns: 2fr 3fr; align-items: end; gap: 1rem; margin: 2rem 0; }
+.graduation-photos img { border: 1px solid var(--rule); }
+#aws-exhibit { scroll-margin-top: 1rem; }
+@media (max-width: 480px) {
+  .graduation-photos { grid-template-columns: 1fr; }
+  .graduation-photos figure:first-child { width: 74%; }
+}
