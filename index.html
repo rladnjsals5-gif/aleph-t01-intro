@@ -55,11 +55,17 @@
         <p>요즘 ALEPH 동료들과 지내면서도 비슷합니다. 특별히 의식하고 그러는 건 아닌데, 여럿이 함께 있으면 자연스럽게 그때의 제 모습이 나옵니다. 저는 사람들과 두루두루 친하게 지내는 걸 좋아합니다. 제가 누군가와 잘 지내더라도, 제가 아는 사람들끼리 다투면 저도 마음이 편하지 않습니다. 다 같이 있는 자리에서 편하게 농담 한마디 주고받을 수 있을 때가 좋습니다.</p>
         <div class="graduation-photos">
           <figure>
-            <img src="photos/graduation-gym.webp" width="900" height="1200" loading="lazy" alt="졸업식 날 체육관에서 베이지색 정장을 입고 브이를 하는 김원민과 동기들">
+            <a class="photo-zoom" href="photos/graduation-gym.webp" aria-label="체육관 졸업 사진 크게 보기">
+              <img src="photos/graduation-gym.webp" width="900" height="1200" loading="lazy" alt="졸업식 날 체육관에서 베이지색 정장을 입고 브이를 하는 김원민과 동기들">
+              <span aria-hidden="true">확대 ＋</span>
+            </a>
             <figcaption>졸업식 날, 동기들과 체육관에서</figcaption>
           </figure>
           <figure>
-            <img src="photos/graduation-outdoor.webp" width="1250" height="938" loading="lazy" alt="학교 계단 앞에서 꽃다발을 든 김원민과 동기들">
+            <a class="photo-zoom" href="photos/graduation-outdoor.webp" aria-label="야외 졸업 사진 크게 보기">
+              <img src="photos/graduation-outdoor.webp" width="1250" height="938" loading="lazy" alt="학교 계단 앞에서 꽃다발을 든 김원민과 동기들">
+              <span aria-hidden="true">확대 ＋</span>
+            </a>
             <figcaption>꽃다발을 들고 학교 계단 앞에서</figcaption>
           </figure>
         </div>
@@ -210,5 +216,9 @@
     <span>김원민 · SKT ALEPH T01</span>
     <a href="#main">전시 처음으로 ↑</a>
   </footer>
+  <dialog class="photo-viewer" aria-label="졸업 사진 확대 보기">
+    <form method="dialog"><button>닫기 <span aria-hidden="true">×</span></button></form>
+    <img alt="">
+  </dialog>
 </body>
 </html>

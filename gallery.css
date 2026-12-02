@@ -163,3 +163,11 @@ p, h2, h3, dd { word-break: keep-all; overflow-wrap: break-word; }
   .graduation-photos { grid-template-columns: 1fr; }
   .graduation-photos figure:first-child { width: 74%; }
 }
+
+.photo-zoom { display: block; position: relative; cursor: zoom-in; }
+.photo-zoom span { position: absolute; right: .45rem; bottom: .45rem; background: var(--ivory); color: var(--charcoal); padding: .2rem .5rem; font-size: .8rem; }
+.photo-viewer { max-width: calc(100% - 1.5rem); max-height: calc(100% - 1.5rem); padding: .75rem; border: 0; background: var(--ivory); color: var(--charcoal); }
+.photo-viewer::backdrop { background: rgb(20 25 22 / 87%); }
+.photo-viewer form { display: flex; justify-content: end; margin-bottom: .5rem; }
+.photo-viewer button { min-height: 44px; padding: .35rem .8rem; cursor: pointer; background: var(--ivory); color: var(--charcoal); border: 1px solid var(--rule); }
+.photo-viewer img { width: auto; max-width: 100%; max-height: calc(100dvh - 6rem); object-fit: contain; }
