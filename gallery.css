@@ -126,3 +126,13 @@ figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.work-label { margin-top: 1rem; border-left: 2px solid var(--gold); padding-left: .85rem; }
+.work-label p { display: flex; gap: .75rem; margin: 0; font-size: .91rem; line-height: 1.65; }
+.work-label strong { flex: none; color: var(--ink-gold); }
+.tour:focus-visible { outline-color: var(--ink-gold); }
+p, h2, h3, dd { word-break: keep-all; overflow-wrap: break-word; }
+@media (min-width: 1000px) and (max-height: 800px) {
+  .hero { padding-block: 28px; }
+  .hero-piece { width: min(100%, 680px); justify-self: end; }
+}
