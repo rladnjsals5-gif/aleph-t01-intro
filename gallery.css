@@ -211,3 +211,19 @@ p, h2, h3, dd { word-break: keep-all; overflow-wrap: break-word; }
     to { opacity: 1; transform: none; }
   }
 }
+
+.artist-summary { border-top: 2px solid var(--green); padding-top: 1rem; }
+.artist-evidence { margin: 1.35rem 0 0; border-top: 1px solid var(--rule); }
+.artist-evidence div { display: grid; grid-template-columns: 5.25em 1fr; gap: .5rem; border-bottom: 1px solid var(--rule); padding: .5rem 0; }
+.artist-evidence dt { color: var(--muted); font-size: .88rem; }
+.artist > .graduation-photos, .artist-story { grid-column: 1 / -1; min-width: 0; }
+.artist > .graduation-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+.artist > .graduation-photos figure:first-child { width: auto; }
+.artist > .graduation-photos img { aspect-ratio: 2 / 1; object-fit: cover; object-position: center 43%; }
+.artist-story { border-block: 1px solid var(--rule); }
+.artist-story summary { cursor: pointer; padding: .85rem 0; font-weight: 650; color: var(--green); }
+.artist-story summary:focus-visible { outline: 2px solid var(--ink-gold); outline-offset: 4px; }
+.artist-story .artist-copy { padding: .8rem 0 1.5rem; }
+@media (max-width: 540px) {
+  .artist > .graduation-photos img { aspect-ratio: 4 / 3; }
+}
