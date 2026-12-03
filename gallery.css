@@ -171,3 +171,43 @@ p, h2, h3, dd { word-break: keep-all; overflow-wrap: break-word; }
 .photo-viewer form { display: flex; justify-content: end; margin-bottom: .5rem; }
 .photo-viewer button { min-height: 44px; padding: .35rem .8rem; cursor: pointer; background: var(--ivory); color: var(--charcoal); border: 1px solid var(--rule); }
 .photo-viewer img { width: auto; max-width: 100%; max-height: calc(100dvh - 6rem); object-fit: contain; }
+
+/* Exhibition guide */
+.hero-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin-top: 1.45rem; }
+.hero-actions .tour { margin-top: 0; }
+.guide-open, .guide-bar button, .guide-go {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  border: 1px solid var(--ink-gold); padding: .45rem .85rem;
+  background: var(--ivory); color: var(--charcoal); font: inherit; cursor: pointer;
+}
+.guide-open { min-height: 48px; font-size: .88rem; }
+.guide-open[hidden] { display: none; }
+.guide-bar button:disabled { opacity: .5; cursor: default; }
+.exhibit-guide {
+  width: min(740px, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem);
+  padding: 0; border: 0; background: transparent; color: var(--charcoal);
+}
+.exhibit-guide::backdrop { background: rgb(20 30 24 / 87%); }
+.guide-panel {
+  background: var(--ivory); border: 1px solid var(--gold); border-bottom: 6px solid var(--gold);
+  padding: clamp(.9rem, 3vw, 1.8rem); transform-origin: center bottom;
+}
+.guide-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.guide-bar h2 { font-size: 1.4rem; margin: 0; }
+.guide-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1rem; margin: 1rem 0; }
+.guide-card img { aspect-ratio: 4 / 3; object-fit: contain; background: var(--stone); }
+.guide-card h3 { margin: 0 0 .45rem; }
+.guide-go { background: var(--green); color: var(--ivory); text-decoration: none; }
+.guide-controls { border-top: 1px solid var(--rule); padding-top: .65rem; }
+.guide-position { font-variant-numeric: tabular-nums; }
+@media (max-width: 540px) {
+  .guide-card { grid-template-columns: 1fr; }
+  .guide-card img { max-height: 27vh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit-guide[open] .guide-panel { animation: guide-arrive .55s cubic-bezier(.2,.75,.25,1) both; }
+  @keyframes guide-arrive {
+    from { opacity: 0; transform: perspective(950px) translateY(32px) translateZ(-110px) rotateX(18deg); }
+    to { opacity: 1; transform: none; }
+  }
+}
